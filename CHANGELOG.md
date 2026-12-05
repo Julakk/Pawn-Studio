@@ -2,6 +2,160 @@
 
 Semua perubahan penting pada project PawnStudio dicatat di file ini.
 
+## [1.21.14] - 2026-12-04
+
+### Diperbaiki
+
+- Klik item PROBLEMS dari file di folder include project kini benar-benar membuka file itu (pencarian memakai path relatif workspace, lalu cadangan pencarian berdasarkan nama file), lalu lompat ke barisnya.
+
+## [1.21.13] - 2026-12-04
+
+### Diperbaiki
+
+- Klik item PROBLEMS dari file lain (mis. file di folder include project) sekarang membuka file itu lalu lompat ke barisnya, tidak lagi lompat ke baris yang sama di file aktif. File yang tidak ditemukan menampilkan pesan singkat.
+
+## [1.21.12] - 2026-12-04
+
+### Diperbaiki
+
+- Status bar lebih padat sehingga "PAWN" di kanan tidak terpotong. Di layar sempit, label indentasi/akhir baris disembunyikan.
+- Ikon folder di tombol nama workspace diganti SVG supaya tampil di semua perangkat.
+
+## [1.21.11] - 2026-12-04
+
+### Diperbaiki
+
+- Label indentasi/akhir baris di status bar tidak lagi terpotong dan "PAWN" di kanan selalu terlihat.
+
+### Diubah
+
+- Tombol nama workspace di bar atas berbentuk pill dengan ikon folder.
+
+## [1.21.10] - 2026-12-04
+
+### Diperbaiki
+
+- Pill status compile kini berwarna sesuai hasil (hijau sukses, merah gagal) dan baris file terpilih di Explorer berlatar biru lembut, karena selector diselaraskan dengan gaya lama yang menimpanya.
+
+## [1.21.9] - 2026-12-04
+
+### Diperbaiki
+
+- Urutan pemuatan CSS: tema modern sekarang dimuat paling akhir sehingga status bar, Explorer, tab, dan bar atas tidak lagi tertimpa gaya lama.
+
+## [1.21.8] - 2026-12-04
+
+### Diperbaiki
+
+- Status bar dan baris file terpilih di Explorer sekarang benar-benar memakai tampilan modern (sebelumnya tertimpa gaya lama).
+
+## [1.21.7] - 2026-12-04
+
+### Diubah
+
+- Explorer lebih modern: baris file dan folder membulat, file aktif berlatar biru lembut dengan garis di kiri, garis panduan di dalam folder, header Explorer dan Open Editors lebih rapi.
+
+## [1.21.6] - 2026-12-04
+
+### Diubah
+
+- Status bar dibuat gelap dan tipis, status compile berupa pill berwarna (hijau sukses, merah gagal).
+- Tampilan bar atas, activity bar, dan tab editor dikuatkan supaya tidak tertimpa gaya lama.
+
+### Diperbaiki
+
+- Label tab TERMINAL tidak lagi terpotong tombol Salin, tombol tutup panel lebih ringkas.
+
+## [1.21.5] - 2026-12-04
+
+### Diubah
+
+- Tampilan aplikasi lebih modern: bar atas dengan tombol membulat, tab editor berbentuk kartu dengan garis biru di tab aktif, activity bar dengan ikon aktif berlatar lembut, breadcrumb dan status bar yang lebih tipis dan gelap.
+
+## [1.21.4] - 2026-12-04
+
+### Diubah
+
+- Tampilan panel bawah dibuat lebih modern: tab berbentuk pill, item PROBLEMS berupa kartu, input terminal membulat, sudut panel membulat.
+
+### Diperbaiki
+
+- PROBLEMS tidak lagi freeze dan sekarang membaca daftar lengkap hasil compile (200 teratas ditampilkan, error lebih dulu).
+- Label tab TERMINAL tidak lagi terpotong tombol Salin.
+
+## [1.21.3] - 2026-12-04
+
+### Ditambah
+
+- Panel bawah ala VS Code dengan tab PROBLEMS, OUTPUT, dan TERMINAL.
+- Tab PROBLEMS: daftar error/warning dari marker Monaco dan output pawncc, klik item untuk lompat ke baris. Badge error/warning di status bar membuka tab ini.
+- Tab TERMINAL: shell interaktif (/system/bin/sh) lewat plugin native Shell, dengan riwayat perintah (panah atas/bawah), tombol ^C (restart shell) dan Clear. Tanpa PTY, jadi program interaktif penuh seperti vim belum didukung.
+
+## [1.21.2] - 2026-11-29
+
+### Dihapus
+
+- Fitur Model Viewer dan Model Builder (render dan penyusun model 3D) beserta pustaka three.js dihapus dari aplikasi.
+
+### Diubah
+
+- Versi aplikasi naik ke 1.21.2.
+
+## [1.21.1] - 2026-11-29
+
+### Diperbaiki
+
+- Model Builder: panel (Atur, Warna, Ekspor, dll) tidak lagi menutupi model. Tampilan kamera otomatis bergeser ke area yang tidak tertutup panel, dan ketukan untuk memilih bagian tetap akurat.
+- Bar bawah Model Builder sekarang muat satu layar (7 tombol), dan label Wireframe dipersingkat menjadi Wire.
+
+### Diubah
+
+- Garis kuning penanda bagian terpilih lebih bersih (tidak lagi menampilkan semua segmen pada bentuk melengkung seperti torus).
+- Panel Atur dibuat lebih ringkas.
+- Versi aplikasi naik ke 1.21.1 (versionCode 72).
+
+## [1.21.0] - 2026-11-28
+
+### Ditambahkan
+
+- Model Builder: tombol baru di Explorer untuk menyusun objek 3D dari bentuk dasar (cube, sphere, cylinder, cone, plane, torus). Bisa mengatur posisi, putaran, dan ukuran (tombol +/- atau ketik angka), mengganti warna, menggandakan atau menghapus bagian, memilih bagian dengan ketukan, wireframe, grid, serta undo dan redo. Sumbu mengikuti GTA SA (Z ke atas).
+- Project Model Builder tersimpan otomatis di HP (buat, buka, hapus), dan bisa disimpan ke workspace sebagai file .psmodel.json.
+- Generator kode AddSimpleModel (objek) dan AddCharModel (skin) dengan pengecekan batas ID. Ekspor .dff/.txd dan kirim ke server menyusul.
+
+### Diubah
+
+- Versi aplikasi naik ke 1.21.0 (versionCode 71).
+
+## [1.20.2] - 2026-11-28
+
+### Diperbaiki
+
+- Model Viewer gagal terus dengan error "WebGL nggak tersedia" / "Cannot read properties of undefined (reading 'WebGLRenderer')". Penyebabnya three.js bentrok dengan loader AMD milik Monaco sehingga window.THREE tidak terpasang. Loader AMD sekarang dimatikan sementara saat three.js dimuat, dan kalau THREE tetap tidak terpasang, pesan errornya jelas.
+
+### Diubah
+
+- Versi aplikasi naik ke 1.20.2 (versionCode 70).
+
+## [1.20.1] - 2026-11-28
+
+### Diperbaiki
+
+- Model Viewer gagal dengan pesan "WebGL nggak tersedia" di sebagian HP. Konteks WebGL sekarang dibuat sendiri secara bertahap (WebGL2 lalu WebGL1) tanpa atribut tambahan bawaan three.js. Kalau tetap gagal, pesan error menampilkan hasil pengecekan webgl2/webgl, versi WebView, dan error tiap percobaan.
+
+### Diubah
+
+- Versi aplikasi naik ke 1.20.1 (versionCode 69).
+
+## [1.20.0] - 2026-11-28
+
+### Ditambahkan
+
+- Model Viewer: tombol baru di Explorer (ikon kubus) untuk membuka model 3D berformat .glb atau .gltf. Bisa diputar dan di-zoom dengan sentuhan, ada tombol Reset kamera, Wireframe, Grid, dan Putar otomatis, serta info jumlah mesh, triangle, vertex, dan dimensi. three.js dimuat hanya saat viewer dibuka dan dibundel di www/vendor/three, jadi tetap jalan offline. Dukungan file .dff dan .txd (model GTA SA) menyusul di versi berikutnya.
+
+### Diubah
+
+- Versi aplikasi naik ke 1.20.0 (versionCode 68).
+
 ## [1.19.6] - 2026-11-27
 
 ### Ditambahkan
